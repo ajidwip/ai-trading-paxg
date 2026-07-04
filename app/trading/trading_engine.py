@@ -65,7 +65,11 @@ class TradingEngine:
 
                 macd=macd,
 
-                volume=volume
+                volume=volume,
+                
+                ai_signal=signal,
+
+                ai_confidence=float(max(probability))
 
             )
 

@@ -41,7 +41,7 @@ STOP_LOSS = 10
 TRAILING_STOP = 10
 
 # AI
-AI_MIN_CONFIDENCE = 0.30
+AI_MIN_CONFIDENCE = 0.50
 
 # ====================================
 # BINANCE FUTURES

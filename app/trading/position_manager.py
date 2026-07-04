@@ -14,7 +14,8 @@ from app.config.settings import (
     SELL_RSI_EXIT,
     TAKE_PROFIT,
     STOP_LOSS,
-    TRAILING_STOP
+    TRAILING_STOP,
+    AI_MIN_CONFIDENCE
 )
 
 
@@ -76,6 +77,8 @@ class PositionManager:
         self.trade_id = 0
 
         self.current_trade_id = None
+
+        self.reverse_counter = 0
 
     # =======================================
     # SAFETY
@@ -218,6 +221,8 @@ class PositionManager:
 
         if not self.can_trade():
             return "BLOCKED"
+
+        self.reverse_counter = 0
 
         order = self.executor.open_position(
             side=side,
@@ -390,7 +395,9 @@ class PositionManager:
         ema50,
         ema200,
         macd,
-        volume
+        volume,
+        ai_signal,
+        ai_confidence
     ):
 
         if self.position is None:
@@ -440,6 +447,38 @@ class PositionManager:
                 return await self.close_position(
                     current_price=current_price,
                     exit_reason="RSI_EXIT",
+                    ema20=ema20,
+                    ema50=ema50,
+                    ema200=ema200,
+                    rsi=current_rsi,
+                    macd=macd,
+                    volume=volume
+                )
+
+            # ===========================
+            # AI REVERSE EXIT BUY
+            # ===========================
+
+            if ai_signal == "SELL" and ai_confidence >= AI_MIN_CONFIDENCE:
+
+                self.reverse_counter += 1
+
+            else:
+
+                self.reverse_counter = 0
+
+
+            if self.reverse_counter >= 2:
+
+                self.logger.info(
+                    f"AI REVERSE EXIT BUY ({self.reverse_counter})"
+                )
+
+                self.reverse_counter = 0
+
+                return await self.close_position(
+                    current_price=current_price,
+                    exit_reason="AI_REVERSE",
                     ema20=ema20,
                     ema50=ema50,
                     ema200=ema200,
@@ -498,6 +537,38 @@ class PositionManager:
                 return await self.close_position(
                     current_price=current_price,
                     exit_reason="RSI_EXIT",
+                    ema20=ema20,
+                    ema50=ema50,
+                    ema200=ema200,
+                    rsi=current_rsi,
+                    macd=macd,
+                    volume=volume
+                )
+
+            # ===========================
+            # AI REVERSE EXIT SELL
+            # ===========================
+
+            if ai_signal == "BUY" and ai_confidence >= AI_MIN_CONFIDENCE:
+
+                self.reverse_counter += 1
+
+            else:
+
+                self.reverse_counter = 0
+
+
+            if self.reverse_counter >= 2:
+
+                self.logger.info(
+                    f"AI REVERSE EXIT SELL ({self.reverse_counter})"
+                )
+
+                self.reverse_counter = 0
+
+                return await self.close_position(
+                    current_price=current_price,
+                    exit_reason="AI_REVERSE",
                     ema20=ema20,
                     ema50=ema50,
                     ema200=ema200,
@@ -578,6 +649,8 @@ class PositionManager:
 
         if self.position is None:
             return "NO POSITION"
+        
+        self.reverse_counter = 0
 
         pnl = self.executor.get_unrealized_pnl()
 
