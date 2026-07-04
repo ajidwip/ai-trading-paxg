@@ -1,0 +1,2 @@
+cd /opt/ai-trading
+PYTHONPATH=. python app/ai/train.py

@@ -1,0 +1,6 @@
+cp data/lstm_model.h5 data/lstm_model_backup.h5
+cp data/scaler.pkl data/scaler_backup.pkl
+cp data/dataset.csv data/dataset_backup.csv
+
+cp data/lstm_model_backup.h5 data/lstm_model.h5
+cp data/scaler_backup.pkl data/scaler.pkl

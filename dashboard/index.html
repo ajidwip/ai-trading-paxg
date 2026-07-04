@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>ANP Market Dashboard</title>
+
+<link rel="stylesheet"
+href="style.css">
+
+<link rel="preconnect"
+href="https://fonts.googleapis.com">
+
+<link rel="preconnect"
+href="https://fonts.gstatic.com"
+crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<!--<div class="sidebar">
+
+<div class="logo">
+
+<i class="fa-solid fa-robot"></i>
+
+<h2>ANP AI</h2>
+
+</div>
+
+<ul>
+
+<li class="active">
+
+<i class="fa-solid fa-chart-line"></i>
+
+<span>Dashboard</span>
+
+</li>
+
+<li>
+
+<i class="fa-solid fa-bitcoin-sign"></i>
+
+<span>ADA Monitor</span>
+
+</li>
+
+<li>
+
+<i class="fa-solid fa-arrow-right-arrow-left"></i>
+
+<span>Transactions</span>
+
+</li>
+
+<li>
+
+<i class="fa-solid fa-wallet"></i>
+
+<span>Positions</span>
+
+</li>
+
+<li>
+
+<i class="fa-solid fa-brain"></i>
+
+<span>AI Snapshot</span>
+
+</li>
+
+<li>
+
+<i class="fa-solid fa-gear"></i>
+
+<span>Settings</span>
+
+</li>
+
+</ul>
+
+<div class="sidebar-bottom">
+
+<div class="paper-mode">
+
+<span class="dot"></span>
+
+PAPER MODE
+
+</div>
+
+</div>
+
+</div>-->
+
+<div class="main">
+
+<div class="topbar">
+
+<div>
+
+<h1>
+
+ANP Market Dashboard
+
+</h1>
+
+<p>
+
+Binance Futures • ADAUSDT
+
+</p>
+
+<p>
+
+<div id="lastupdate"></div>
+
+</p>
+
+</div>
+
+</div>
+
+<div class="cards">
+
+<div class="card">
+
+<div class="card-icon green">
+
+<i class="fa-brands fa-bitcoin"></i>
+
+</div>
+
+<div class="card-body">
+
+<span>
+
+ADA PRICE
+
+</span>
+
+<h2 id="price">
+
+-
+
+</h2>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="card-icon blue">
+
+<i class="fa-solid fa-brain"></i>
+
+</div>
+
+<div class="card-body">
+
+<span>
+
+AI SIGNAL
+
+</span>
+
+<h2 id="signal">
+
+-
+
+</h2>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="card-icon orange">
+
+<i class="fa-solid fa-trophy"></i>
+
+</div>
+
+<div class="card-body">
+
+<span>
+
+WIN RATE
+
+</span>
+
+<h2 id="winrateall">
+
+0%
+
+</h2>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="card-icon red">
+
+<i class="fa-solid fa-sack-dollar"></i>
+
+</div>
+
+<div class="card-body">
+
+<span>
+
+TOTAL PNL
+
+</span>
+
+<h2 id="pnlall">
+
+0
+
+</h2>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="row">
+
+<div class="panel">
+
+<div class="panel-title">
+
+<h3>
+
+Open Position
+
+</h3>
+
+</div>
+
+<div class="table-container">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>ID</th>
+
+<th>Side</th>
+
+<th>Entry</th>
+
+<th>Status</th>
+
+</tr>
+
+</thead>
+
+<tbody id="tableopen">
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+<div class="panel">
+
+<div class="panel-title">
+
+<h3>
+
+Trade History
+
+</h3>
+
+</div>
+
+<div class="table-container">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>ID</th>
+
+<th>Side</th>
+
+<th>Entry</th>
+
+<th>Exit</th>
+
+<th>PnL</th>
+
+</tr>
+
+</thead>
+
+<tbody id="tablepositions">
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="panel full">
+
+<div class="panel-title">
+
+<h3>
+
+Transaction Log
+
+</h3>
+
+</div>
+
+<div class="table-container">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Time</th>
+
+<th>Event</th>
+
+<th>Side</th>
+
+<th>Price</th>
+
+<th>RSI</th>
+
+</tr>
+
+</thead>
+
+<tbody id="tabletransactions">
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+<div class="panel full">
+
+<div class="panel-title">
+
+<h3>
+
+AI Feature Snapshots
+
+</h3>
+
+</div>
+
+<div class="table-container">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Time</th>
+
+<th>Price</th>
+
+<th>Volume</th>
+
+<th>RSI</th>
+
+<th>MACD</th>
+
+<th>AI Signal</th>
+
+<th>Confidence</th>
+
+</tr>
+
+</thead>
+
+<tbody id="tablesnapshots">
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+<script>
+
+function formatPrice(value) {
+    if (Math.abs(value) >= 1000) {
+        return Number(value).toFixed(2); // BTC
+    }
+
+    if (Math.abs(value) >= 1) {
+        return Number(value).toFixed(4); // SOL, BNB
+    }
+
+    return Number(value).toFixed(6); // ADA, XRP, DOGE
+}
+
+function formatTextDate(textDate) {
+
+    const date = new Date(textDate);
+
+    if (isNaN(date.getTime())) return "-";
+
+    // tambah 7 jam (WIB)
+    const wibTime = new Date(date.getTime() + (7 * 60 * 60 * 1000));
+
+    const pad = n => String(n).padStart(2, "0");
+
+    const months = [
+        "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+        "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
+    ];
+
+    return `${pad(wibTime.getDate())}-${months[wibTime.getMonth()]}-${wibTime.getFullYear()} ${pad(wibTime.getHours())}:${pad(wibTime.getMinutes())}:${pad(wibTime.getSeconds())}`;
+}
+
+async function loadPerformance(){
+
+const res = await fetch("http://95.111.196.223:8003/api/performance");
+
+const data = await res.json();
+
+document.getElementById("winrateall").innerText =
+(data.winrate ?? 0).toFixed(2) + "%";
+
+document.getElementById("pnlall").innerText =
+formatPrice(data.total_pnl ?? 0);
+
+}
+
+async function loadSnapshots(){
+
+const res = await fetch("http://95.111.196.223:8003/api/snapshots");
+
+const data = await res.json();
+
+if(data.length==0) return;
+
+const item = data[0];
+
+document.getElementById("price").innerHTML=item.price;
+
+let signalColor="";
+
+switch(item.ai_signal){
+
+case "BUY":
+
+signalColor='<span class="badge badge-buy">BUY</span>';
+
+break;
+
+case "SELL":
+
+signalColor='<span class="badge badge-sell">SELL</span>';
+
+break;
+
+default:
+
+signalColor='<span class="badge badge-hold">HOLD</span>';
+
+break;
+
+}
+
+document.getElementById("signal").innerHTML=
+
+signalColor +
+
+"<br><small>"+
+
+(Number(item.ai_confidence)*100).toFixed(2)+
+
+"%</small>";
+
+document.getElementById("lastupdate").innerHTML=
+
+"Last Update " + formatTextDate(item.candle_time) + " (WIB)";
+
+}
+
+async function loadTradesOpen(){
+
+const res = await fetch("http://95.111.196.223:8003/api/trades");
+
+const data = await res.json();
+
+let html="";
+
+data.forEach(x=>{
+
+let badge="";
+
+if(x.status=="OPEN")
+
+badge='<span class="badge badge-buy">OPEN</span>';
+
+else
+
+badge='<span class="badge badge-sell">'+x.status+'</span>';
+
+html += `
+
+<tr>
+
+<td>${x.id}</td>
+
+<td>
+
+<span class="side ${x.side.toLowerCase()}">
+
+${x.side}
+
+</span>
+
+</td>
+
+<td>${x.entry_price}</td>
+
+<td>${badge}</td>
+
+</tr>
+
+`;
+
+});
+
+document.getElementById("tableopen").innerHTML=html;
+
+}
+
+async function loadTrades(){
+
+const res = await fetch("http://95.111.196.223:8003/api/trades/closed");
+
+const data = await res.json();
+
+let html="";
+
+data.forEach(x=>{
+
+let pnlClass = formatPrice(x.pnl)>=0
+
+?
+
+"profit"
+
+:
+
+"loss";
+
+html += `
+
+<tr>
+
+<td>${x.id}</td>
+
+<td>
+
+<span class="side ${x.side.toLowerCase()}">
+
+${x.side}
+
+</span>
+
+</td>
+
+<td>${x.entry_price}</td>
+
+<td>${x.exit_price}</td>
+
+<td class="${pnlClass}">
+
+${formatPrice(x.pnl)}
+
+</td>
+
+</tr>
+
+`;
+
+});
+
+document.getElementById("tablepositions").innerHTML=html;
+
+}
+
+async function loadTransactions(){
+
+const res = await fetch("http://95.111.196.223:8003/api/transactions");
+
+const data = await res.json();
+
+let html="";
+
+data.forEach(x=>{
+
+html += `
+
+<tr>
+
+<td>${formatTextDate(x.event_time)}</td>
+
+<td>${x.event}</td>
+
+<td>
+
+<span class="side ${x.side.toLowerCase()}">
+
+${x.side}
+
+</span>
+
+</td>
+
+<td>${x.price}</td>
+
+<td>${Number(x.rsi).toFixed(2)}</td>
+
+</tr>
+
+`;
+
+});
+
+document.getElementById("tabletransactions").innerHTML=html;
+
+}
+
+async function loadSnapshotsAll(){
+
+const res = await fetch("http://95.111.196.223:8003/api/snapshotsall");
+
+const data = await res.json();
+
+let html="";
+
+data.forEach(x=>{
+
+html += `
+
+<tr>
+
+<td>${formatTextDate(x.candle_time)}</td>
+
+<td>${x.price}</td>
+
+<td>${Number(x.volume).toFixed(2)}</td>
+
+<td>${Number(x.rsi).toFixed(2)}</td>
+
+<td>${Number(x.macd).toFixed(4)}</td>
+
+<td>${x.ai_signal}</td>
+
+<td>${(Number(x.ai_confidence)*100).toFixed(2)}%</td>
+
+</tr>
+
+`;
+
+});
+
+document.getElementById("tablesnapshots").innerHTML=html;
+
+}
+
+loadPerformance();
+
+loadSnapshots();
+
+loadTradesOpen();
+
+loadTrades();
+
+loadTransactions();
+
+loadSnapshotsAll();
+
+setInterval(()=>{
+
+loadPerformance();
+
+loadSnapshots();
+
+loadTradesOpen();
+
+loadTrades();
+
+loadTransactions();
+
+loadSnapshotsAll();
+
+},2000);
+
+</script>
+
+</body>
+
+</html>
