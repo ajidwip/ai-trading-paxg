@@ -109,6 +109,18 @@ class TradingEngine:
 
         if signal == "BUY":
 
+            if not (price > ema50):
+
+                self.logger.info(
+                    f"BUY REJECTED | PRICE < EMA 50 ({price} -> {ema50})"
+                )
+
+                return None
+
+            self.logger.info(
+                f"PRICE > EMA 50 DETECTED ({price} -> {ema50})"
+            )
+
             if not RSIFilter.buy_cross(previous_rsi, current_rsi):
 
                 self.logger.info(
@@ -153,6 +165,18 @@ class TradingEngine:
         # ==========================================
 
         elif signal == "SELL":
+
+            if not (price < ema50):
+
+                self.logger.info(
+                    f"SELL REJECTED | PRICE > EMA 50 ({price} -> {ema50})"
+                )
+
+                return None
+
+            self.logger.info(
+                f"PRICE < EMA 50 DETECTED ({price} -> {ema50})"
+            )
 
             if not RSIFilter.sell_cross(previous_rsi, current_rsi):
 

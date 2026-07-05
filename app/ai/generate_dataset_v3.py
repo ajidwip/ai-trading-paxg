@@ -39,7 +39,7 @@ df = pd.read_sql_query(
             close_time
         FROM candles
         ORDER BY close_time DESC
-        LIMIT 2000
+        LIMIT 100000
     )
     ORDER BY close_time ASC;
     """,

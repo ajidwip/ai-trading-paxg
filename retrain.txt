@@ -1,0 +1,19 @@
+cd /opt/ai-trading/sequence
+
+source venv/bin/activate
+
+cp data/lstm_model.h5 data/lstm_model_backup.h5
+cp data/scaler.pkl data/scaler_backup.pkl
+cp data/dataset.csv data/dataset_backup.csv
+
+rm data/dataset.csv
+rm data/lstm_model.h5
+rm data/scaler.pkl
+
+PYTHONPATH=. python app/ai/generate_dataset_v3.py
+
+PYTHONPATH=. python app/ai/train.py
+
+pm2 restart ai-trading-sequence
+
+pm2 log ai-trading-sequence
