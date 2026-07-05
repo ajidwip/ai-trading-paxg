@@ -1,0 +1,12 @@
+BEGIN TRANSACTION;
+
+DELETE FROM positions;
+DELETE FROM transactions;
+
+DELETE FROM sqlite_sequence
+WHERE name IN (
+    'positions',
+    'transactions'
+);
+
+COMMIT;

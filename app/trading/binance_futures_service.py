@@ -13,6 +13,8 @@ from app.config.settings import (
 
 from app.utils.logger import get_logger
 
+import math
+
 
 class BinanceFuturesService:
 
@@ -27,6 +29,8 @@ class BinanceFuturesService:
             secret=BINANCE_API_SECRET
 
         )
+
+        self.step_size = self.get_step_size()
 
     # ==========================================
     # CONNECTION
@@ -49,6 +53,35 @@ class BinanceFuturesService:
         )
 
         return float(ticker["price"])
+
+    def get_step_size(self):
+
+        exchange_info = self.client.exchange_info()
+
+        symbol = next(
+            s for s in exchange_info["symbols"]
+            if s["symbol"] == BINANCE_SYMBOL
+        )
+
+        lot_filter = next(
+            f for f in symbol["filters"]
+            if f["filterType"] == "LOT_SIZE"
+        )
+
+        return float(lot_filter["stepSize"])
+
+    def normalize_quantity(self, qty):
+
+        step = self.step_size
+
+        qty = math.floor(qty / step) * step
+
+        decimals = max(
+            0,
+            len(str(step).split(".")[-1].rstrip("0"))
+        )
+
+        return round(qty, decimals)
 
     # ==========================================
     # BALANCE
@@ -222,7 +255,7 @@ class BinanceFuturesService:
 
         ) / price
 
-        qty = round(qty, 3)
+        qty = self.normalize_quantity(qty)
 
         self.logger.info(
 
@@ -334,7 +367,9 @@ class BinanceFuturesService:
 
     def close_position(self, side):
 
-        qty = self.get_position_qty()
+        qty = self.normalize_quantity(
+            self.get_position_qty()
+        )
 
         if qty <= 0:
 

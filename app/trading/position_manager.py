@@ -126,15 +126,11 @@ class PositionManager:
 
         if position is not None:
 
-            qty = float(position.quantity)
+            self.position = position.side
 
-            self.position = "BUY" if qty > 0 else "SELL"
+            self.entry_price = float(position.entry_price)
 
-            self.entry_price = float(
-                position.entry_price
-            )
-
-            self.position_qty = abs(qty)
+            self.position_qty = float(position.quantity)
 
             self.logger.info(
 
@@ -171,7 +167,15 @@ class PositionManager:
 
             return False
 
+        position = None
+
         position = self.executor.get_position()
+
+        if position is None:
+
+            self.logger.error("Position not found after order")
+
+            return "FAILED"
 
         if position is not None:
 
@@ -229,21 +233,31 @@ class PositionManager:
             price=price
         )
 
-        verify = self.executor.verify_order(side)
+        if order is None:
+            self.logger.error("FAILED OPEN ORDER")
+            return "FAILED"
 
-        self.logger.info(
+        self.order_id = order["orderId"]
 
-            f"ORDER STATUS : {verify['status']}"
-
+        verify = self.executor.verify_order(
+            self.order_id
         )
 
-        if order is None:
-
-            return "FAILED"
+        self.logger.info(
+            f"ORDER STATUS : {verify['status']}"
+        )
 
         self.position = side
 
+        position = None
+
         position = self.executor.get_position()
+
+        if position is None:
+
+            self.logger.error("Position not found after order")
+
+            return "FAILED"
 
         self.entry_price = float(
 
@@ -281,19 +295,17 @@ class PositionManager:
 
             self.take_profit = price - (atr * TAKE_PROFIT)
 
-        if order is None:
+            self.order_id = order["orderId"]
 
-            self.logger.error("FAILED OPEN ORDER")
-
-            return "FAILED"
-
-        if isinstance(order, dict):
-            self.order_id = order.get("orderId")
-        else:
-            self.logger.error(f"INVALID ORDER RESPONSE: {order}")
-            return
+        position = None
 
         position = self.executor.get_position()
+
+        if position is None:
+
+            self.logger.error("Position not found after order")
+
+            return "FAILED"
 
         if position is not None:
 

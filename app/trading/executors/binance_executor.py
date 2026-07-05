@@ -1,6 +1,9 @@
 from app.trading.executors.base_executor import BaseExecutor
 from app.trading.binance_futures_service import BinanceFuturesService
 from app.models.trade_position import TradePosition
+from app.config.settings import (
+    BINANCE_LEVERAGE
+)
 
 
 class BinanceExecutor(BaseExecutor):
@@ -46,10 +49,10 @@ class BinanceExecutor(BaseExecutor):
 
     def verify_order(
         self,
-        side
+        order_id
     ):
 
-        return self.exchange.verify_order(side)
+        return self.exchange.verify_order(order_id)
 
     def get_position(self):
 
@@ -70,7 +73,7 @@ class BinanceExecutor(BaseExecutor):
 
             unrealized_pnl=float(position["unRealizedProfit"]),
 
-            leverage=int(position["leverage"])
+            leverage=BINANCE_LEVERAGE
 
         )
 
@@ -80,7 +83,7 @@ class BinanceExecutor(BaseExecutor):
 
     def get_current_price(self):
 
-        return self.exchange.get_current_price()
+        return self.exchange.get_price()
 
     def get_unrealized_pnl(self):
 
