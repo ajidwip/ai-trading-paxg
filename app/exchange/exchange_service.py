@@ -32,7 +32,7 @@ class ExchangeService:
         else:
 
             return self.binance.open_order(
-                symbol="ADAUSDT",
+                symbol="PAXGUSDT",
                 side=side,
                 quantity=qty
             )
@@ -65,7 +65,7 @@ class ExchangeService:
                 return None
 
             return self.binance.close_order(
-                symbol="ADAUSDT",
+                symbol="PAXGUSDT",
                 side=self.position["side"],
                 quantity=self.position["qty"]
             )

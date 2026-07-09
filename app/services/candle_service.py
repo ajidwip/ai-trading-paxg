@@ -96,7 +96,7 @@ class CandleService:
             )
 
             candle = Candle(
-                symbol="ADAUSDT",
+                symbol="PAXGUSDT",
                 open=0,
                 high=high,
                 low=low,

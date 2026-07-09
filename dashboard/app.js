@@ -1,4 +1,4 @@
-/*const socket = new WebSocket("ws://95.111.196.223:8003/ws/status");
+/*const socket = new WebSocket("ws://95.111.196.223:8005/ws/status");
 
 socket.onmessage = function(event){
 

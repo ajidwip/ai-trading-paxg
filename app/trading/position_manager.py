@@ -419,53 +419,53 @@ class PositionManager:
 
         if self.position == "BUY":
 
-            if current_price > self.highest_price:
-                self.highest_price = current_price
+            # if current_price > self.highest_price:
+            #     self.highest_price = current_price
 
-            trailing_stop = self.highest_price - (self.atr * TRAILING_STOP)
+            # trailing_stop = self.highest_price - (self.atr * TRAILING_STOP)
 
-            if current_price <= trailing_stop:
-                self.logger.info("TRAILING STOP BUY")
-                return await self.close_position(
-                    current_price=current_price,
-                    exit_reason="TRAILING_STOP",
-                    ema20=ema20,
-                    ema50=ema50,
-                    ema200=ema200,
-                    rsi=current_rsi,
-                    macd=macd,
-                    volume=volume
-                )
+            # if current_price <= trailing_stop:
+            #     self.logger.info("TRAILING STOP BUY")
+            #     return await self.close_position(
+            #         current_price=current_price,
+            #         exit_reason="TRAILING_STOP",
+            #         ema20=ema20,
+            #         ema50=ema50,
+            #         ema200=ema200,
+            #         rsi=current_rsi,
+            #         macd=macd,
+            #         volume=volume
+            #     )
 
-            if current_price <= self.stop_loss:
-                self.logger.info("STOP LOSS BUY")
-                return await self.close_position(
-                    current_price=current_price,
-                    exit_reason="STOP_LOSS",
-                    ema20=ema20,
-                    ema50=ema50,
-                    ema200=ema200,
-                    rsi=current_rsi,
-                    macd=macd,
-                    volume=volume
-                )
+            # if current_price <= self.stop_loss:
+            #     self.logger.info("STOP LOSS BUY")
+            #     return await self.close_position(
+            #         current_price=current_price,
+            #         exit_reason="STOP_LOSS",
+            #         ema20=ema20,
+            #         ema50=ema50,
+            #         ema200=ema200,
+            #         rsi=current_rsi,
+            #         macd=macd,
+            #         volume=volume
+            #     )
 
-            # RSI EXIT BUY
-            if self.rsi_filter.buy_exit(
-                previous_rsi,
-                current_rsi
-            ):
-                self.logger.info("RSI EXIT BUY")
-                return await self.close_position(
-                    current_price=current_price,
-                    exit_reason="RSI_EXIT",
-                    ema20=ema20,
-                    ema50=ema50,
-                    ema200=ema200,
-                    rsi=current_rsi,
-                    macd=macd,
-                    volume=volume
-                )
+            # # RSI EXIT BUY
+            # if self.rsi_filter.buy_exit(
+            #     previous_rsi,
+            #     current_rsi
+            # ):
+            #     self.logger.info("RSI EXIT BUY")
+            #     return await self.close_position(
+            #         current_price=current_price,
+            #         exit_reason="RSI_EXIT",
+            #         ema20=ema20,
+            #         ema50=ema50,
+            #         ema200=ema200,
+            #         rsi=current_rsi,
+            #         macd=macd,
+            #         volume=volume
+            #     )
 
             # ===========================
             # AI REVERSE EXIT BUY
@@ -480,7 +480,7 @@ class PositionManager:
                 self.reverse_counter = 0
 
 
-            if self.reverse_counter >= 2:
+            if self.reverse_counter >= 1:
 
                 self.logger.info(
                     f"AI REVERSE EXIT BUY ({self.reverse_counter})"
@@ -508,54 +508,54 @@ class PositionManager:
 
         else:
 
-            if self.lowest_price == 0 or current_price < self.lowest_price:
-                self.lowest_price = current_price
+            # if self.lowest_price == 0 or current_price < self.lowest_price:
+            #     self.lowest_price = current_price
 
-            trailing_stop = self.lowest_price + (self.atr * TRAILING_STOP)
+            # trailing_stop = self.lowest_price + (self.atr * TRAILING_STOP)
 
-            if current_price >= trailing_stop:
-                self.logger.info("TRAILING STOP SELL")
-                return await self.close_position(
-                    current_price=current_price,
-                    exit_reason="TRAILING_STOP",
-                    ema20=ema20,
-                    ema50=ema50,
-                    ema200=ema200,
-                    rsi=current_rsi,
-                    macd=macd,
-                    volume=volume
-                )
+            # if current_price >= trailing_stop:
+            #     self.logger.info("TRAILING STOP SELL")
+            #     return await self.close_position(
+            #         current_price=current_price,
+            #         exit_reason="TRAILING_STOP",
+            #         ema20=ema20,
+            #         ema50=ema50,
+            #         ema200=ema200,
+            #         rsi=current_rsi,
+            #         macd=macd,
+            #         volume=volume
+            #     )
 
 
-            if current_price >= self.stop_loss:
-                self.logger.info("STOP LOSS SELL")
-                return await self.close_position(
-                    current_price=current_price,
-                    exit_reason="STOP_LOSS",
-                    ema20=ema20,
-                    ema50=ema50,
-                    ema200=ema200,
-                    rsi=current_rsi,
-                    macd=macd,
-                    volume=volume
-                )
+            # if current_price >= self.stop_loss:
+            #     self.logger.info("STOP LOSS SELL")
+            #     return await self.close_position(
+            #         current_price=current_price,
+            #         exit_reason="STOP_LOSS",
+            #         ema20=ema20,
+            #         ema50=ema50,
+            #         ema200=ema200,
+            #         rsi=current_rsi,
+            #         macd=macd,
+            #         volume=volume
+            #     )
 
-            # RSI EXIT SELL
-            if self.rsi_filter.sell_exit(
-                previous_rsi,
-                current_rsi
-            ):
-                self.logger.info("RSI EXIT SELL")
-                return await self.close_position(
-                    current_price=current_price,
-                    exit_reason="RSI_EXIT",
-                    ema20=ema20,
-                    ema50=ema50,
-                    ema200=ema200,
-                    rsi=current_rsi,
-                    macd=macd,
-                    volume=volume
-                )
+            # # RSI EXIT SELL
+            # if self.rsi_filter.sell_exit(
+            #     previous_rsi,
+            #     current_rsi
+            # ):
+            #     self.logger.info("RSI EXIT SELL")
+            #     return await self.close_position(
+            #         current_price=current_price,
+            #         exit_reason="RSI_EXIT",
+            #         ema20=ema20,
+            #         ema50=ema50,
+            #         ema200=ema200,
+            #         rsi=current_rsi,
+            #         macd=macd,
+            #         volume=volume
+            #     )
 
             # ===========================
             # AI REVERSE EXIT SELL
@@ -570,7 +570,7 @@ class PositionManager:
                 self.reverse_counter = 0
 
 
-            if self.reverse_counter >= 2:
+            if self.reverse_counter >= 1:
 
                 self.logger.info(
                     f"AI REVERSE EXIT SELL ({self.reverse_counter})"

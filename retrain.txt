@@ -1,4 +1,4 @@
-cd /opt/ai-trading/sequence
+cd /opt/ai-trading-paxg
 
 source venv/bin/activate
 
@@ -14,6 +14,6 @@ PYTHONPATH=. python app/ai/generate_dataset_v3.py
 
 PYTHONPATH=. python app/ai/train.py
 
-pm2 restart ai-trading-sequence
+pm2 restart ai-trading-paxg
 
-pm2 log ai-trading-sequence
+pm2 log ai-trading-paxg

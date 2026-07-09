@@ -10,7 +10,7 @@ BINANCE_WS = os.getenv(
 
 SYMBOL = os.getenv(
     "SYMBOL",
-    "adausdt"
+    "paxgusdt"
 )
 
 TIMEFRAME = os.getenv(
@@ -24,12 +24,12 @@ DATABASE = os.getenv(
 )
 
 # Entry
-BUY_RSI_ENTRY = 20
-SELL_RSI_ENTRY = 80
+BUY_RSI_ENTRY = 40
+SELL_RSI_ENTRY = 60
 
 # Exit
-BUY_RSI_EXIT = 90
-SELL_RSI_EXIT = 10
+BUY_RSI_EXIT = 80
+SELL_RSI_EXIT = 20
 
 # Take Profit
 TAKE_PROFIT = 20
@@ -53,7 +53,7 @@ BINANCE_API_SECRET = "usA7XN4dmnOw1FFDbdZdyaueXZrdbriingAq1dyqpzOZybwU3W4pQ2Dmw0
 
 BINANCE_BASE_URL = "https://fapi.binance.com"
 
-BINANCE_SYMBOL = "ADAUSDT"
+BINANCE_SYMBOL = "PAXGUSDT"
 
 BINANCE_MARGIN_TYPE = "CROSSED"
 

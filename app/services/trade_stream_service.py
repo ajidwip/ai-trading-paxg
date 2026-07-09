@@ -12,7 +12,7 @@ class TradeStreamService:
 
         self.position_manager = position_manager
 
-        self.url = "wss://stream.binance.com:9443/ws/adausdt@trade"
+        self.url = "wss://stream.binance.com:9443/ws/paxgusdt@trade"
 
     async def start(self):
 

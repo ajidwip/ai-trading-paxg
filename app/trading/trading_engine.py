@@ -109,29 +109,29 @@ class TradingEngine:
 
         if signal == "BUY":
 
-            if not (price > ema50):
+            #if not (price > ema50):
 
-                self.logger.info(
-                    f"BUY REJECTED | PRICE < EMA 50 ({price} -> {ema50})"
-                )
+            #    self.logger.info(
+            #        f"BUY REJECTED | PRICE < EMA 50 ({price} -> {ema50})"
+            #    )
 
-                return None
+            #    return None
 
-            self.logger.info(
-                f"PRICE > EMA 50 DETECTED ({price} -> {ema50})"
-            )
+            #self.logger.info(
+            #    f"PRICE > EMA 50 DETECTED ({price} -> {ema50})"
+            #)
 
-            if not RSIFilter.buy_cross(previous_rsi, current_rsi):
+            # if not RSIFilter.buy_cross(previous_rsi, current_rsi):
 
-                self.logger.info(
-                    f"BUY REJECTED | RSI NOT CROSS ({previous_rsi} -> {current_rsi})"
-                )
+            #     self.logger.info(
+            #         f"BUY REJECTED | RSI NOT CROSS ({previous_rsi} -> {current_rsi})"
+            #     )
 
-                return None
+            #     return None
 
-            self.logger.info(
-                f"BUY CROSS DETECTED ({previous_rsi} -> {current_rsi})"
-            )
+            # self.logger.info(
+            #     f"BUY CROSS DETECTED ({previous_rsi} -> {current_rsi})"
+            # )
 
             result = await self.position_manager.open_position(
                 side="BUY",
@@ -166,29 +166,29 @@ class TradingEngine:
 
         elif signal == "SELL":
 
-            if not (price < ema50):
+            #if not (price < ema50):
 
-                self.logger.info(
-                    f"SELL REJECTED | PRICE > EMA 50 ({price} -> {ema50})"
-                )
+            #    self.logger.info(
+            #        f"SELL REJECTED | PRICE > EMA 50 ({price} -> {ema50})"
+            #    )
 
-                return None
+            #    return None
 
-            self.logger.info(
-                f"PRICE < EMA 50 DETECTED ({price} -> {ema50})"
-            )
+            #self.logger.info(
+            #    f"PRICE < EMA 50 DETECTED ({price} -> {ema50})"
+            #)
 
-            if not RSIFilter.sell_cross(previous_rsi, current_rsi):
+            # if not RSIFilter.sell_cross(previous_rsi, current_rsi):
 
-                self.logger.info(
-                    f"SELL REJECTED | RSI NOT CROSS ({previous_rsi} -> {current_rsi})"
-                )
+            #     self.logger.info(
+            #         f"SELL REJECTED | RSI NOT CROSS ({previous_rsi} -> {current_rsi})"
+            #     )
 
-                return None
+            #     return None
 
-            self.logger.info(
-                f"SELL CROSS DETECTED ({previous_rsi} -> {current_rsi})"
-            )
+            # self.logger.info(
+            #     f"SELL CROSS DETECTED ({previous_rsi} -> {current_rsi})"
+            # )
 
             result = await self.position_manager.open_position(
                 side="SELL",

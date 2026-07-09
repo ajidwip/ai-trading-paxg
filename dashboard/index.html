@@ -54,7 +54,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
 
 <i class="fa-solid fa-bitcoin-sign"></i>
 
-<span>ADA Monitor</span>
+<span>PAXG Monitor</span>
 
 </li>
 
@@ -120,7 +120,7 @@ ANP Market Dashboard
 
 <p>
 
-Binance Futures • ADAUSDT
+Binance Futures • PAXGUSDT
 
 </p>
 
@@ -148,7 +148,7 @@ Binance Futures • ADAUSDT
 
 <span>
 
-ADA PRICE
+PAXG PRICE
 
 </span>
 
@@ -435,7 +435,7 @@ function formatPrice(value) {
         return Number(value).toFixed(4); // SOL, BNB
     }
 
-    return Number(value).toFixed(6); // ADA, XRP, DOGE
+    return Number(value).toFixed(6); // PAXG, XRP, DOGE
 }
 
 function formatTextDate(textDate) {
@@ -459,7 +459,7 @@ function formatTextDate(textDate) {
 
 async function loadPerformance(){
 
-const res = await fetch("http://95.111.196.223:8003/api/performance");
+const res = await fetch("http://95.111.196.223:8005/api/performance");
 
 const data = await res.json();
 
@@ -473,7 +473,7 @@ formatPrice(data.total_pnl ?? 0);
 
 async function loadSnapshots(){
 
-const res = await fetch("http://95.111.196.223:8003/api/snapshots");
+const res = await fetch("http://95.111.196.223:8005/api/snapshots");
 
 const data = await res.json();
 
@@ -525,7 +525,7 @@ document.getElementById("lastupdate").innerHTML=
 
 async function loadTradesOpen(){
 
-const res = await fetch("http://95.111.196.223:8003/api/trades");
+const res = await fetch("http://95.111.196.223:8005/api/trades");
 
 const data = await res.json();
 
@@ -575,7 +575,7 @@ document.getElementById("tableopen").innerHTML=html;
 
 async function loadTrades(){
 
-const res = await fetch("http://95.111.196.223:8003/api/trades/closed");
+const res = await fetch("http://95.111.196.223:8005/api/trades/closed");
 
 const data = await res.json();
 
@@ -631,7 +631,7 @@ document.getElementById("tablepositions").innerHTML=html;
 
 async function loadTransactions(){
 
-const res = await fetch("http://95.111.196.223:8003/api/transactions");
+const res = await fetch("http://95.111.196.223:8005/api/transactions");
 
 const data = await res.json();
 
@@ -673,7 +673,7 @@ document.getElementById("tabletransactions").innerHTML=html;
 
 async function loadSnapshotsAll(){
 
-const res = await fetch("http://95.111.196.223:8003/api/snapshotsall");
+const res = await fetch("http://95.111.196.223:8005/api/snapshotsall");
 
 const data = await res.json();
 
